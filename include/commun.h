@@ -19,4 +19,34 @@ typedef struct elt_compte {
     long long solde;
 } Compte_t;
 
+
+/* les opérations bancaires */
+
+typedef enum {
+    DEPOT,
+    RETRAIT,
+    TRANSFERT,
+    CONSULTATION
+} Operation_t;
+
+/* niveau de priorités des opérations */
+
+typedef enum {
+    PRIORITE_HAUTE = 1,
+    PRIORITE_MOYENNE = 2,
+    PRIORITE_BASSE = 3
+} Priorite_t;
+
+
+/* résultats des opérations bancaires */
+
+typedef enum {
+    SUCCES,
+    SOLDE_INSUFFISANT,
+    COMPTE_INEXISTANT,
+    MONTANT_INVALIDE,
+    ACCES_REFUSE,
+    OPERATION_INVALIDE
+} Statut_t;
+
 #endif
