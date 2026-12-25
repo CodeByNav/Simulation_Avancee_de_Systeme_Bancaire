@@ -20,3 +20,5 @@ logs/
 # Fichiers de debogage
 core
 core.*
+
+historique.txt
