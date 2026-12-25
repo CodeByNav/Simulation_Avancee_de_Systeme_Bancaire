@@ -1,6 +1,8 @@
 #ifndef COMMUN_H
 #define COMMUN_H
 
+#include <sys/types.h>
+
 #define MAX_CLIENTS 100
 #define MAX_COMPTES 200
 #define TAILLE_NOM 50
@@ -18,6 +20,8 @@ typedef struct elt_compte {
     int idClient;
     long long solde;
 } Compte_t;
+
+
 
 
 /* les opérations bancaires */
@@ -48,5 +52,26 @@ typedef enum {
     ACCES_REFUSE,
     OPERATION_INVALIDE
 } Statut_t;
+
+
+/* requête envoyée par un client à la banque */
+
+typedef struct elt_requete {
+    long mtype;
+    pid_t pidClient;
+    int idClient;
+    Operation_t operation;
+    int idCompteSource;
+    int idCompteDestination;
+    long long montant;
+} Requete_t;
+
+/* la réponse envoyée par la banque au client */
+
+typedef struct elt_reponse {
+    long mtype;
+    Statut_t statut;
+    long long solde;
+} Reponse_t;
 
 #endif
