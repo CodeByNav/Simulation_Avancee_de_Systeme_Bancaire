@@ -13,6 +13,9 @@ OBJ = $(SRC:.c=.o)
 
 all: $(EXEC)
 
+historique: $(EXEC)
+	./$(EXEC) | tee historique.txt
+
 $(EXEC): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(EXEC)
 
