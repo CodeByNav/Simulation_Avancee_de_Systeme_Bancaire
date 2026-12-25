@@ -29,5 +29,12 @@ int main(void){
     for(int i = 0; i < 3; i++){
         printf("Compte %d | Client %d | Solde : %.2f euros\n",comptes[i].idCompte,comptes[i].idClient,comptes[i].solde / 100.0);
     }
+
+    printf("\n=== TEST DES PRIORITES ===\n");
+
+    printf("Depot : %d\n", prioriteOperation(DEPOT));
+    printf("Retrait : %d\n", prioriteOperation(RETRAIT));
+    printf("Transfert : %d\n", prioriteOperation(TRANSFERT));
+    printf("Consultation : %d\n", prioriteOperation(CONSULTATION));
     return EXIT_SUCCESS;
 }
