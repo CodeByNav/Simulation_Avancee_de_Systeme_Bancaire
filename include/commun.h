@@ -2,11 +2,29 @@
 #define COMMUN_H
 
 #include <sys/types.h>
+#include <sys/ipc.h>
 
 #define MAX_CLIENTS 100
 #define MAX_COMPTES 200
 #define TAILLE_NOM 50
 #define SOLDE_INITIAL 100000
+
+/* params des IPC */
+
+#define CLE_IPC IPC_PRIVATE
+#define DROITS_IPC 0600
+
+/* nb de de threads de la banque */
+
+#define NB_WORKERS 4
+
+/*gestion des messages */
+
+#define TYPE_REPONSE(pid) ((long)(pid) + PRIORITE_BASSE)
+
+#define TAILLE_REQUETE (sizeof(Requete_t) - sizeof(long))
+#define TAILLE_REPONSE (sizeof(Reponse_t) - sizeof(long))
+
 
 
 typedef struct elt_client {
@@ -73,5 +91,11 @@ typedef struct elt_reponse {
     Statut_t statut;
     long long solde;
 } Reponse_t;
+
+
+
+
+
+
 
 #endif
