@@ -23,9 +23,9 @@ src/%.o: src/%.c $(wildcard include/*.h)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 run: $(EXEC)
-	./$(EXEC)
+	./$(EXEC) | tee historique.txt
 
 clean:
 	rm -f $(OBJ) $(EXEC)
 
-.PHONY: all run clean
+.PHONY: all run clean historique
