@@ -1,0 +1,22 @@
+# Fichiers objets
+*.o
+
+# Executables
+/banque
+/tests/test_coherence
+
+# Fichiers de journalisation
+logs/
+*.log
+
+# Fichiers temporaires
+*.tmp
+*~
+
+# Editeurs
+.vscode/
+.idea/
+
+# Fichiers de debogage
+core
+core.*
