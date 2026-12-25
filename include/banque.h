@@ -3,4 +3,6 @@
 
 #include "commun.h"
 
+int lancerBanque(IPC_t ipc, Compte_t *comptes, int nbComptes, int fdEcriture);
+
 #endif

@@ -93,7 +93,13 @@ typedef struct elt_reponse {
 } Reponse_t;
 
 
+/* id des ressources IPC */
 
+typedef struct elt_ipc {
+    int idFile;
+    int idMemoire;
+    int idSemaphores;
+} IPC_t;
 
 
 
