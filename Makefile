@@ -8,9 +8,7 @@ SRC = src/main.c \
       src/comptes.c \
       src/operations.c \
       src/banque.c \
-      src/client.c \
-      src/logger.c
-
+      src/client.c
 OBJ = $(SRC:.c=.o)
 
 all: $(EXEC)

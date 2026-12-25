@@ -5,15 +5,7 @@
 
 /* création d'un client */
 
-Client_t creerClient(int idClient, const char *nom,
-                     const char *prenom);
-
-/* modes de fonctionnement */
-
-typedef enum {
-    MODE_SIMULATION,
-    MODE_INTERACTIF
-} ModeClient_t;
+Client_t creerClient(int idClient, const char *nom, const char *prenom);
 
 /* gestion des priorités */
 Priorite_t prioriteOperation(Operation_t operation);
@@ -24,6 +16,6 @@ int envoyerRequete(int idFile,const Requete_t *requete);
 int recevoirReponse(int idFile,Reponse_t *reponse);
 
 /* lancement du processus client */
-int lancerClient(Client_t client, int idFile,const Compte_t *comptes,int nbComptes, ModeClient_t mode,int nbOperations);
+int lancerClient(Client_t client, int idFile,const Compte_t *comptes,int nbComptes, int nbOperations);
 
 #endif

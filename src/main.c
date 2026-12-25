@@ -17,7 +17,7 @@ int main(void){
     comptes[2] = creerCompte(3, client2.idClient, 80000);
 
    
-    printf("CLIENTS :n");
+    printf("CLIENTS :\n");
 
     printf("%d : %s %s\n",client1.idClient, client1.nom, client1.prenom);
 

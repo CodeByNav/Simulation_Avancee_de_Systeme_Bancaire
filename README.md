@@ -16,7 +16,6 @@ tout en garantissant la cohérence des données.
 - Mémoire partagée
 - Sémaphores
 - Files de messages
-- Pipes
 - Signaux
 
 ## Compilation
