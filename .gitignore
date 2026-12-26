@@ -21,4 +21,4 @@ logs/
 core
 core.*
 
-historique.txt
+historique.txt/tests/test_ipc
