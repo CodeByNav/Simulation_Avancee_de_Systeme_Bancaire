@@ -80,3 +80,18 @@ int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient){
     }
     return -1;
 }
+
+/* chercher le compte destination */
+int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,int idCompteSource,TypeTransfert_t typeTransfert){
+    for(int i = 0; i < nbComptes; i++){
+        if(comptes[i].idCompte != idCompteSource){// pas de boucle
+            if(typeTransfert == INTERNE &&comptes[i].idClient == idClient){
+                return comptes[i].idCompte;
+            }
+            if(typeTransfert == EXTERNE &&comptes[i].idClient != idClient){
+                return comptes[i].idCompte;
+            }
+        }
+    }
+    return -1;
+}

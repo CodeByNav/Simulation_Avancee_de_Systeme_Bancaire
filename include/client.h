@@ -8,6 +8,12 @@ typedef enum {
     MODE_ALEATOIRE
 } ModeClient_t;
 
+/* les diff types de transferts */
+typedef enum {
+    INTERNE,
+    EXTERNE
+} TypeTransfert_t;
+
 /* une étape du scénario prédéfini; quelle operation <-> quel montant */
 typedef struct {
     Operation_t operation;
@@ -36,6 +42,11 @@ const char* nomPriorite(Priorite_t priorite);
 /* chehrcher compte source du client */
 int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient);//id client qui soihiate effetcuer l'operations
 //const psk processus client doit uniquement consulter les id des comptes et de leurs proprio et ne doit pas modifier directement les soldes. seule la banque peut le faire
+
+/* cherche le compte destination */
+int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,int idCompteSource,TypeTransfert_t typeTransfert);
+
+
 
 
 #endif
