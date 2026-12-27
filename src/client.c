@@ -1,6 +1,7 @@
 #include "../include/client.h"
 #include <stdio.h>
 #include <unistd.h>
+#include <sys/msg.h>
 
 Client_t creerClient(int idClient, const char* nom, const char* prenom){
     Client_t client;
@@ -147,6 +148,16 @@ int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *co
         if(requete->idCompteDestination == -1){
             return -1;
         }
+    }
+    return 0;
+}
+
+
+/* envoyer une requête à la banque */
+int envoyerRequete(int idFile, const Requete_t *requete){
+    if(msgsnd(idFile, requete, TAILLE_REQUETE, 0) == -1){
+        perror("Erreur lors de l'envoi de la requete");
+        return -1;
     }
     return 0;
 }

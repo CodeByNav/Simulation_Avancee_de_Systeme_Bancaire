@@ -53,5 +53,8 @@ int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,
 
 int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *comptes,int nbComptes,int numeroOperation);
 
+int envoyerRequete(int idFile, const Requete_t *requete);
+
+
 
 #endif
