@@ -161,3 +161,61 @@ int envoyerRequete(int idFile, const Requete_t *requete){
     }
     return 0;
 }
+
+/* recevoir une réponse de la banque */
+int recevoirReponse(int idFile, Reponse_t *reponse){
+    ssize_t taille = msgrcv(idFile, reponse, TAILLE_REPONSE,TYPE_REPONSE(getpid()), 0);
+
+    if(taille == -1){
+        perror("erreur lors de la reception de la reponse");
+        return -1;
+    }
+    if(taille != (ssize_t)TAILLE_REPONSE){
+        fprintf(stderr, "taille de la reponse incorrecte\n");
+        return -1;
+    }
+    return 0;
+}
+
+/* exécution des opérations d'un client */
+int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComptes,ModeClient_t mode, int nbOperations){
+
+    /* vérification des paramètres */
+    if(mode != MODE_SCENARIO ||nbOperations < 0 || nbOperations > 10){
+        return -1;
+    }
+
+    /* vérifier que le client possède un compte */
+    if(choisirCompteSource(comptes, nbComptes,client.idClient) == -1){
+        return -1;
+    }
+
+    for(int i = 0; i < nbOperations; i++){
+
+        Requete_t requete;
+        Reponse_t reponse;
+
+        /* construction de la requête */
+        if(construireRequeteScenario(&requete, client.idClient, comptes, nbComptes, i) == -1){
+
+            printf("Client %d : operation %d impossible\n",client.idClient, i + 1);
+            continue;
+        }
+        /* envoi de la requête */
+        if(envoyerRequete(idFile, &requete) == -1){
+            return -1;
+        }
+        /* réception de la réponse */
+        if(recevoirReponse(idFile, &reponse) == -1){
+            return -1;
+        }
+        /* affichage du résultat */
+        printf("Le client : %d | PID : %d\n",client.idClient, getpid());
+        printf("operation faite : %s\n",nomOperation(requete.operation));
+        printf("Le montant : %.2f euros\n",requete.montant / 100.0);
+        printf("Le statut : %d\n", reponse.statut);
+        printf("Le solde : %.2f euros\n\n",reponse.solde / 100.0);
+    }
+
+    return 0;
+}

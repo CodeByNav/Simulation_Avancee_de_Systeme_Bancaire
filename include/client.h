@@ -31,7 +31,6 @@ Priorite_t prioriteOperation(Operation_t operation);
 
 /* communication avec la banque */
 int envoyerRequete(int idFile,const Requete_t *requete);
-
 int recevoirReponse(int idFile,Reponse_t *reponse);
 
 /* lancement du processus client */
@@ -52,9 +51,6 @@ int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,
 /* Construction d'une requête du scénario prédéfini */
 
 int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *comptes,int nbComptes,int numeroOperation);
-
-int envoyerRequete(int idFile, const Requete_t *requete);
-
 
 
 #endif
