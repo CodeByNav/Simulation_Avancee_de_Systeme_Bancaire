@@ -10,6 +10,7 @@ typedef enum {
 
 /* les diff types de transferts */
 typedef enum {
+    AUCUN,
     INTERNE,
     EXTERNE
 } TypeTransfert_t;
@@ -18,6 +19,7 @@ typedef enum {
 typedef struct {
     Operation_t operation;
     long long montant;
+    TypeTransfert_t typeTransfert;
 } EtapeScenario_t;
 
 /* création d'un client */
@@ -46,7 +48,9 @@ int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient);//i
 /* cherche le compte destination */
 int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,int idCompteSource,TypeTransfert_t typeTransfert);
 
+/* Construction d'une requête du scénario prédéfini */
 
+int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *comptes,int nbComptes,int numeroOperation);
 
 
 #endif

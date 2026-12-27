@@ -1,5 +1,6 @@
 #include "../include/client.h"
 #include <stdio.h>
+#include <unistd.h>
 
 Client_t creerClient(int idClient, const char* nom, const char* prenom){
     Client_t client;
@@ -55,17 +56,20 @@ const char* nomPriorite(Priorite_t priorite){
     }
 }
 /* pour déterminer l'opération et le montant du scénario */
-EtapeScenario_t  choisirOperation(int numeroOperation){
-    EtapeScenario_t  scenario[] = {// en centimes
-        {DEPOT,        10000},
-        {RETRAIT,       5000},//50 euros
-        {TRANSFERT,    10000},
-        {TRANSFERT,    20000},
-        {CONSULTATION,     0},
-        {RETRAIT,     500000},
-        {TRANSFERT,   500000}
+EtapeScenario_t choisirOperation(int numeroOperation){
+    EtapeScenario_t scenario[] = { // en centimes
+        {DEPOT,        10000,  AUCUN},
+        {RETRAIT,       5000,  AUCUN},
+        {TRANSFERT,    10000,  INTERNE},
+        {TRANSFERT,    10000,  EXTERNE},
+        {TRANSFERT,    20000,  INTERNE},
+        {TRANSFERT,    20000,  EXTERNE},
+        {CONSULTATION,     0,  AUCUN},
+        {RETRAIT,     500000,  AUCUN},
+        {TRANSFERT,   500000,  INTERNE},
+        {TRANSFERT,   500000,  EXTERNE}
     };
-    int nbEtapes = sizeof(scenario) / sizeof(scenario[0]);//nb de cases
+    int nbEtapes = sizeof(scenario) / sizeof(scenario[0]);
     int indice = numeroOperation % nbEtapes;
     EtapeScenario_t etape = scenario[indice];
     return etape;
@@ -94,4 +98,42 @@ int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,
         }
     }
     return -1;
+}
+
+/* pour construire une requête du scénario prédéfini */
+/* à ce stade je verif pas le solde du client psk que même si un client envoie une demande invalide
+on construit la requête et c'est la banque qui verifira si la validite de la demande; 
+on est dans un envi concurrent, le solde pourrait être modifié par une autre transaction entre sa lecture par le client et le traitement de la demande.*/
+int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *comptes,int nbComptes,int numeroOperation){
+    if(numeroOperation < 0 || numeroOperation >= 10){
+        return -1;
+    }
+
+    /* recup l'opération et le montant */
+    EtapeScenario_t etape = choisirOperation(numeroOperation);//ex retrait , consultation etc
+
+    /* id du client */
+    requete->pidClient = getpid();
+    requete->idClient = idClient;
+
+    /* info sur l'opération */
+    requete->operation = etape.operation;
+    requete->montant = etape.montant;
+    requete->mtype = prioriteOperation(etape.operation);
+
+    /* sélection du compte source */
+    requete->idCompteSource = choisirCompteSource(comptes, nbComptes, idClient );
+    if(requete->idCompteSource == -1){
+        return -1;
+    }
+
+    /* sélection du compte destination */
+    requete->idCompteDestination = -1;
+    if(etape.operation == TRANSFERT){
+        requete->idCompteDestination = choisirCompteDestination(comptes,nbComptes,idClient,requete->idCompteSource,etape.typeTransfert);
+        if(requete->idCompteDestination == -1){
+            return -1;
+        }
+    }
+    return 0;
 }
