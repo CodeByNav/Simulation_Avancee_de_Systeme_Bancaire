@@ -24,22 +24,6 @@ Priorite_t prioriteOperation(Operation_t operation){
     }
 }
 
-/* pour déterminer l'opération et le montant du scénario */
-EtapeScenario_t  choisirOperation(int numeroOperation){
-    EtapeScenario_t  scenario[] = {// en centimes
-        {DEPOT,        10000},
-        {RETRAIT,       5000},//50 euros
-        {TRANSFERT,    10000},
-        {TRANSFERT,    20000},
-        {CONSULTATION,     0},
-        {RETRAIT,     500000},
-        {TRANSFERT,   500000}
-    };
-    int nbEtapes = sizeof(scenario) / sizeof(scenario[0]);//nb de cases
-    int indice = numeroOperation % nbEtapes;
-    EtapeScenario_t etape = scenario[indice];
-    return etape;
-}
 
 
 const char* nomOperation(Operation_t operation){
@@ -69,4 +53,30 @@ const char* nomPriorite(Priorite_t priorite){
         default:
             return "INCONNUE";
     }
+}
+/* pour déterminer l'opération et le montant du scénario */
+EtapeScenario_t  choisirOperation(int numeroOperation){
+    EtapeScenario_t  scenario[] = {// en centimes
+        {DEPOT,        10000},
+        {RETRAIT,       5000},//50 euros
+        {TRANSFERT,    10000},
+        {TRANSFERT,    20000},
+        {CONSULTATION,     0},
+        {RETRAIT,     500000},
+        {TRANSFERT,   500000}
+    };
+    int nbEtapes = sizeof(scenario) / sizeof(scenario[0]);//nb de cases
+    int indice = numeroOperation % nbEtapes;
+    EtapeScenario_t etape = scenario[indice];
+    return etape;
+}
+
+/* chercher le premier compte appartenant au client */
+int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient){
+    for(int i = 0; i < nbComptes; i++){
+        if(comptes[i].idClient == idClient){
+            return comptes[i].idCompte;
+        }
+    }
+    return -1;
 }

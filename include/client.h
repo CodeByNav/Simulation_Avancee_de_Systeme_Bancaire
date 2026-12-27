@@ -33,5 +33,9 @@ EtapeScenario_t choisirOperation(int numeroOperation);
 const char* nomOperation(Operation_t operation);
 const char* nomPriorite(Priorite_t priorite);
 
+/* chehrcher compte source du client */
+int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient);//id client qui soihiate effetcuer l'operations
+//const psk processus client doit uniquement consulter les id des comptes et de leurs proprio et ne doit pas modifier directement les soldes. seule la banque peut le faire
+
 
 #endif
