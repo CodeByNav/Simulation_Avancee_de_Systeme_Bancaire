@@ -8,6 +8,12 @@ typedef enum {
     MODE_ALEATOIRE
 } ModeClient_t;
 
+/* une étape du scénario prédéfini; quelle operation <-> quel montant */
+typedef struct {
+    Operation_t operation;
+    long long montant;
+} EtapeScenario_t;
+
 /* création d'un client */
 
 Client_t creerClient(int idClient, const char *nom, const char *prenom);
@@ -22,5 +28,10 @@ int recevoirReponse(int idFile,Reponse_t *reponse);
 
 /* lancement du processus client */
 int lancerClient(Client_t client, int idFile,const Compte_t *comptes,int nbComptes, ModeClient_t mode, int nbOperations);
-Operation_t choisirOperation(int numeroOperation);
+EtapeScenario_t choisirOperation(int numeroOperation);
+
+const char* nomOperation(Operation_t operation);
+const char* nomPriorite(Priorite_t priorite);
+
+
 #endif

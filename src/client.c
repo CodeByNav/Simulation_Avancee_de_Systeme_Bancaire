@@ -24,13 +24,49 @@ Priorite_t prioriteOperation(Operation_t operation){
     }
 }
 
-/* pour déterminer l'opération à effectuer */
-Operation_t choisirOperation(int numeroOperation){
-    Operation_t operations[] = {
-        DEPOT,
-        RETRAIT,
-        TRANSFERT,
-        CONSULTATION,
-        RETRAIT};
-    return operations[numeroOperation % 5];
+/* pour déterminer l'opération et le montant du scénario */
+EtapeScenario_t  choisirOperation(int numeroOperation){
+    EtapeScenario_t  scenario[] = {// en centimes
+        {DEPOT,        10000},
+        {RETRAIT,       5000},//50 euros
+        {TRANSFERT,    10000},
+        {TRANSFERT,    20000},
+        {CONSULTATION,     0},
+        {RETRAIT,     500000},
+        {TRANSFERT,   500000}
+    };
+    int nbEtapes = sizeof(scenario) / sizeof(scenario[0]);//nb de cases
+    int indice = numeroOperation % nbEtapes;
+    EtapeScenario_t etape = scenario[indice];
+    return etape;
+}
+
+
+const char* nomOperation(Operation_t operation){
+    switch(operation){
+        case DEPOT:
+            return "DEPOT";
+        case RETRAIT:
+            return "RETRAIT";
+        case TRANSFERT:
+            return "TRANSFERT";
+        case CONSULTATION:
+            return "CONSULTATION";
+        default:
+            return "INCONNUE";
+    }
+}
+
+
+const char* nomPriorite(Priorite_t priorite){
+    switch(priorite){
+        case PRIORITE_HAUTE:
+            return "HAUTE";
+        case PRIORITE_MOYENNE:
+            return "MOYENNE";
+        case PRIORITE_BASSE:
+            return "BASSE";
+        default:
+            return "INCONNUE";
+    }
 }
