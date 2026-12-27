@@ -23,3 +23,14 @@ Priorite_t prioriteOperation(Operation_t operation){
             return PRIORITE_BASSE;// par deafaut on dit priorité basse. Après la banque dira que c'est une operation invalide
     }
 }
+
+/* pour déterminer l'opération à effectuer */
+Operation_t choisirOperation(int numeroOperation){
+    Operation_t operations[] = {
+        DEPOT,
+        RETRAIT,
+        TRANSFERT,
+        CONSULTATION,
+        RETRAIT};
+    return operations[numeroOperation % 5];
+}

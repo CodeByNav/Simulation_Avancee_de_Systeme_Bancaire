@@ -3,6 +3,11 @@
 
 #include "commun.h"
 
+typedef enum {
+    MODE_SCENARIO,
+    MODE_ALEATOIRE
+} ModeClient_t;
+
 /* création d'un client */
 
 Client_t creerClient(int idClient, const char *nom, const char *prenom);
@@ -16,6 +21,6 @@ int envoyerRequete(int idFile,const Requete_t *requete);
 int recevoirReponse(int idFile,Reponse_t *reponse);
 
 /* lancement du processus client */
-int lancerClient(Client_t client, int idFile,const Compte_t *comptes,int nbComptes, int nbOperations);
-
+int lancerClient(Client_t client, int idFile,const Compte_t *comptes,int nbComptes, ModeClient_t mode, int nbOperations);
+Operation_t choisirOperation(int numeroOperation);
 #endif
