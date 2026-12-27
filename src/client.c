@@ -4,6 +4,10 @@
 #include <sys/msg.h>
 #include <stdlib.h>
 
+/* Les scénarios prédéfinis  */
+static const int scenarioAlice[] = {0, 1, 2, 5, 6, 7, 8, 9};
+static const int scenarioLucas[] = {0, 3, 1, 6, 9};
+
 Client_t creerClient(int idClient, const char* nom, const char* prenom){
     Client_t client;
     client.idClient = idClient;
@@ -72,7 +76,7 @@ const char* nomTypeTransfert(TypeTransfert_t typeTransfert){
 }
 /* pour déterminer l'opération et le montant du scénario */
 EtapeScenario_t choisirOperation(int numeroOperation){
-    EtapeScenario_t scenario[] = { // en centimes
+    static const EtapeScenario_t scenario[] = { // en centimes  static permet d'éviter de recrer le catalogue à chq fois
         {DEPOT,        10000,  AUCUN},
         {RETRAIT,       5000,  AUCUN},
         {TRANSFERT,    10000,  INTERNE},
@@ -182,7 +186,13 @@ int recevoirReponse(int idFile, Reponse_t *reponse){
 int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComptes,ModeClient_t mode, int nbOperations){
 
     /* vérification des paramètres */
-    if(mode != MODE_SCENARIO ||nbOperations < 0 || nbOperations > 10){
+    if(mode != MODE_SCENARIO && mode != MODE_ALEATOIRE){
+    return -1;
+}
+    if(nbOperations < 0){
+        return -1;
+    }
+    if(mode == MODE_SCENARIO && nbOperations > nombreEtapes(client.idClient)){
         return -1;
     }
 
@@ -195,9 +205,17 @@ int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComp
 
         Requete_t requete;
         Reponse_t reponse;
+        int indice; 
+        if(mode == MODE_SCENARIO){
+            indice = indiceFixe(client.idClient, i);}
+        else{
+            indice = choisirIndiceAleatoire(comptes,nbComptes,client.idClient);}
 
+        if(indice == -1){
+            return -1;
+        }
         /* construction de la requête */
-        if(construireRequeteScenario(&requete, client.idClient, comptes, nbComptes, i) == -1){
+        if(construireRequeteScenario(&requete, client.idClient, comptes, nbComptes, indice) == -1){
 
             printf("Client %d : operation %d impossible\n",client.idClient, i + 1);
             continue;
@@ -253,4 +271,30 @@ int choisirIndiceAleatoire(const Compte_t *comptes,int nbComptes, int idClient){
     /* un tirage aléatoire */
     int indice = rand() % nbPossibles;
     return indicesPossibles[indice];
+}
+
+/* détermine le nb d'ops du scénario fixe */
+
+int nombreEtapes(int idClient){
+    if(idClient == 1){
+        return sizeof(scenarioAlice) / sizeof(scenarioAlice[0]);
+    }
+    if(idClient == 2){
+        return sizeof(scenarioLucas) / sizeof(scenarioLucas[0]);
+    }
+    return -1;
+}
+
+/* recup l'indice de l'op du scénario fixe */
+int indiceFixe(int idClient, int position){
+    if(position < 0 || position >= nombreEtapes(idClient)){
+        return -1;
+    }
+    if(idClient == 1){
+        return scenarioAlice[position];
+    }
+    if(idClient == 2){
+        return scenarioLucas[position];
+    }
+    return -1;
 }

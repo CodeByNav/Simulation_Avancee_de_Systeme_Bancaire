@@ -55,4 +55,10 @@ int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *co
 
 int choisirIndiceAleatoire(const Compte_t *comptes,int nbComptes, int idClient);
 
+/*nb d'opérations du scénario fixe d'un client */
+int nombreEtapes(int idClient);
+
+/* recup l'indice d'une opération du scénario fixe */
+int indiceFixe(int idClient, int position);
+
 #endif
