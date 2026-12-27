@@ -55,6 +55,19 @@ const char* nomPriorite(Priorite_t priorite){
             return "INCONNUE";
     }
 }
+
+const char* nomTypeTransfert(TypeTransfert_t typeTransfert){
+    switch(typeTransfert){
+        case INTERNE:
+            return "INTERNE";
+        case EXTERNE:
+            return "EXTERNE";
+        case AUCUN:
+            return "AUCUN";
+        default:
+            return "INCONNU";
+    }
+}
 /* pour déterminer l'opération et le montant du scénario */
 EtapeScenario_t choisirOperation(int numeroOperation){
     EtapeScenario_t scenario[] = { // en centimes

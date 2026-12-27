@@ -40,6 +40,7 @@ EtapeScenario_t choisirOperation(int numeroOperation);
 
 const char* nomOperation(Operation_t operation);
 const char* nomPriorite(Priorite_t priorite);
+const char* nomTypeTransfert(TypeTransfert_t typeTransfert);
 
 /* chehrcher compte source du client */
 int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient);//id client qui soihiate effetcuer l'operations
