@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/msg.h>
+#include <stdlib.h>
 
 Client_t creerClient(int idClient, const char* nom, const char* prenom){
     Client_t client;
@@ -218,4 +219,38 @@ int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComp
     }
 
     return 0;
+}
+
+/* choisir aléatoirement une opération possible */
+int choisirIndiceAleatoire(const Compte_t *comptes,int nbComptes, int idClient){
+    int indicesPossibles[10];
+    int nbPossibles = 0;
+    int source = choisirCompteSource(comptes, nbComptes, idClient);
+    if(source == -1){
+        return -1;
+    }
+    /* rechercher les opérations possibles */
+    for(int i = 0; i < 10; i++){
+        EtapeScenario_t etape = choisirOperation(i);
+        if(etape.operation == TRANSFERT){
+            int destination = choisirCompteDestination(
+                comptes,
+                nbComptes,
+                idClient,
+                source,
+                etape.typeTransfert
+            );
+            if(destination == -1){
+                continue;
+            }
+        }
+        indicesPossibles[nbPossibles] = i;
+        nbPossibles++;
+    }
+    if(nbPossibles == 0){
+        return -1;
+    }
+    /* un tirage aléatoire */
+    int indice = rand() % nbPossibles;
+    return indicesPossibles[indice];
 }
