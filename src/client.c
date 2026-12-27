@@ -4,7 +4,7 @@
 #include <sys/msg.h>
 #include <stdlib.h>
 
-/* Les scénarios prédéfinis  */
+/* les scénarios prédéfinis  */
 static const int scenarioAlice[] = {0, 1, 2, 5, 6, 7, 8, 9};
 static const int scenarioLucas[] = {0, 3, 1, 6, 9};
 
@@ -31,8 +31,6 @@ Priorite_t prioriteOperation(Operation_t operation){
     }
 }
 
-
-
 const char* nomOperation(Operation_t operation){
     switch(operation){
         case DEPOT:
@@ -47,7 +45,6 @@ const char* nomOperation(Operation_t operation){
             return "INCONNUE";
     }
 }
-
 
 const char* nomPriorite(Priorite_t priorite){
     switch(priorite){
@@ -157,7 +154,6 @@ int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *co
     return 0;
 }
 
-
 /* envoyer une requête à la banque */
 int envoyerRequete(int idFile, const Requete_t *requete){
     if(msgsnd(idFile, requete, TAILLE_REQUETE, 0) == -1){
@@ -182,10 +178,10 @@ int recevoirReponse(int idFile, Reponse_t *reponse){
     return 0;
 }
 
-/* exécution des opérations d'un client */
+/* exécuter les ops d'un client */
 int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComptes,ModeClient_t mode, int nbOperations){
 
-    /* vérification des paramètres */
+    /* verif params */
     if(mode != MODE_SCENARIO && mode != MODE_ALEATOIRE){
     return -1;
 }
@@ -196,13 +192,12 @@ int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComp
         return -1;
     }
 
-    /* vérifier que le client possède un compte */
+    /* verif que le client possède un compte */
     if(choisirCompteSource(comptes, nbComptes,client.idClient) == -1){
         return -1;
     }
 
     for(int i = 0; i < nbOperations; i++){
-
         Requete_t requete;
         Reponse_t reponse;
         int indice; 
@@ -216,9 +211,8 @@ int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComp
         }
         /* construction de la requête */
         if(construireRequeteScenario(&requete, client.idClient, comptes, nbComptes, indice) == -1){
-
             printf("Client %d : operation %d impossible\n",client.idClient, i + 1);
-            continue;
+            continue; // laisse ocntibuer, ne bloque pas
         }
         /* envoi de la requête */
         if(envoyerRequete(idFile, &requete) == -1){
@@ -228,14 +222,13 @@ int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComp
         if(recevoirReponse(idFile, &reponse) == -1){
             return -1;
         }
-        /* affichage du résultat */
+        /* affiche le résultat */
         printf("Le client : %d | PID : %d\n",client.idClient, getpid());
         printf("operation faite : %s\n",nomOperation(requete.operation));
         printf("Le montant : %.2f euros\n",requete.montant / 100.0);
         printf("Le statut : %d\n", reponse.statut);
         printf("Le solde : %.2f euros\n\n",reponse.solde / 100.0);
     }
-
     return 0;
 }
 
@@ -251,13 +244,7 @@ int choisirIndiceAleatoire(const Compte_t *comptes,int nbComptes, int idClient){
     for(int i = 0; i < 10; i++){
         EtapeScenario_t etape = choisirOperation(i);
         if(etape.operation == TRANSFERT){
-            int destination = choisirCompteDestination(
-                comptes,
-                nbComptes,
-                idClient,
-                source,
-                etape.typeTransfert
-            );
+            int destination = choisirCompteDestination(comptes,nbComptes,idClient,source,etape.typeTransfert);
             if(destination == -1){
                 continue;
             }
@@ -274,7 +261,6 @@ int choisirIndiceAleatoire(const Compte_t *comptes,int nbComptes, int idClient){
 }
 
 /* détermine le nb d'ops du scénario fixe */
-
 int nombreEtapes(int idClient){
     if(idClient == 1){
         return sizeof(scenarioAlice) / sizeof(scenarioAlice[0]);
