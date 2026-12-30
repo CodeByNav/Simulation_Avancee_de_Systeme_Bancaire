@@ -1,0 +1,382 @@
+=== TEST 1 : CREATION DES CLIENTS ===
+
+Client 1 : Dupont Alice
+Client 2 : Martin Lucas
+
+=== TEST 2 : CREATION DES COMPTES ===
+
+Compte 1 | Client 1 | Solde : 1000.00 euros
+Compte 2 | Client 1 | Solde : 500.00 euros
+Compte 3 | Client 2 | Solde : 800.00 euros
+
+=== TEST 3 : ATTRIBUTION DES PRIORITES ===
+Objectif : verifier la priorite de chaque operation.
+
+Operation : DEPOT
+Priorite attendue : MOYENNE
+Priorite obtenue : MOYENNE
+[OK] Test reussi
+
+Operation : RETRAIT
+Priorite attendue : MOYENNE
+Priorite obtenue : MOYENNE
+[OK] Test reussi
+
+Operation : TRANSFERT
+Priorite attendue : HAUTE
+Priorite obtenue : HAUTE
+[OK] Test reussi
+
+Operation : CONSULTATION
+Priorite attendue : BASSE
+Priorite obtenue : BASSE
+[OK] Test reussi
+
+
+=== TEST 4 : OPERATIONS PREDEFINIES ===
+Objectif : verifier l'ordre des operations et les montants associes.
+
+Etape 1
+Attendu : DEPOT | 100.00 euros | AUCUN
+Obtenu  : DEPOT | 100.00 euros | AUCUN
+[OK] Test reussi
+
+Etape 2
+Attendu : RETRAIT | 50.00 euros | AUCUN
+Obtenu  : RETRAIT | 50.00 euros | AUCUN
+[OK] Test reussi
+
+Etape 3
+Attendu : TRANSFERT | 100.00 euros | INTERNE
+Obtenu  : TRANSFERT | 100.00 euros | INTERNE
+[OK] Test reussi
+
+Etape 4
+Attendu : TRANSFERT | 100.00 euros | EXTERNE
+Obtenu  : TRANSFERT | 100.00 euros | EXTERNE
+[OK] Test reussi
+
+Etape 5
+Attendu : TRANSFERT | 200.00 euros | INTERNE
+Obtenu  : TRANSFERT | 200.00 euros | INTERNE
+[OK] Test reussi
+
+Etape 6
+Attendu : TRANSFERT | 200.00 euros | EXTERNE
+Obtenu  : TRANSFERT | 200.00 euros | EXTERNE
+[OK] Test reussi
+
+Etape 7
+Attendu : CONSULTATION | 0.00 euros | AUCUN
+Obtenu  : CONSULTATION | 0.00 euros | AUCUN
+[OK] Test reussi
+
+Etape 8
+Attendu : RETRAIT | 5000.00 euros | AUCUN
+Obtenu  : RETRAIT | 5000.00 euros | AUCUN
+[OK] Test reussi
+
+Etape 9
+Attendu : TRANSFERT | 5000.00 euros | INTERNE
+Obtenu  : TRANSFERT | 5000.00 euros | INTERNE
+[OK] Test reussi
+
+Etape 10
+Attendu : TRANSFERT | 5000.00 euros | EXTERNE
+Obtenu  : TRANSFERT | 5000.00 euros | EXTERNE
+[OK] Test reussi
+
+
+=== TEST 5 : SELECTION DU COMPTE SOURCE ===
+Objectif : verifier que le compte selectionne appartient au client.
+
+Client recherche : 1
+Compte attendu : 1
+Compte obtenu : 1
+[OK] Test reussi
+
+Client recherche : 2
+Compte attendu : 3
+Compte obtenu : 3
+[OK] Test reussi
+
+Client recherche : 99
+Compte attendu : -1
+Compte obtenu : -1
+[OK] Test reussi
+
+
+=== TEST 6 : SELECTION DU COMPTE DESTINATION ===
+Objectif : verifier la selection du compte destination selon le type de transfert.
+
+Client : 1
+Compte source : 1
+Type de transfert : INTERNE
+Destination attendue : 2
+Destination obtenue : 2
+[OK] Test reussi
+
+Client : 1
+Compte source : 1
+Type de transfert : EXTERNE
+Destination attendue : 3
+Destination obtenue : 3
+[OK] Test reussi
+
+Client : 2
+Compte source : 3
+Type de transfert : INTERNE
+Destination attendue : -1
+Destination obtenue : -1
+[OK] Test reussi
+
+Client : 2
+Compte source : 3
+Type de transfert : EXTERNE
+Destination attendue : 1
+Destination obtenue : 1
+[OK] Test reussi
+
+
+=== TEST 7 : CONSTRUCTION DES REQUETES ===
+Objectif : verifier les requetes du client Alice.
+
+Etape 1
+PID du client : 147993
+Identifiant client : 1
+Operation : DEPOT
+Montant : 100.00 euros
+Compte source : 1
+Compte destination : -1
+Priorite : 2
+[OK] Requete correctement construite
+
+Etape 2
+PID du client : 147993
+Identifiant client : 1
+Operation : RETRAIT
+Montant : 50.00 euros
+Compte source : 1
+Compte destination : -1
+Priorite : 2
+[OK] Requete correctement construite
+
+Etape 3
+PID du client : 147993
+Identifiant client : 1
+Operation : TRANSFERT
+Montant : 100.00 euros
+Compte source : 1
+Compte destination : 2
+Priorite : 1
+[OK] Requete correctement construite
+
+Etape 4
+PID du client : 147993
+Identifiant client : 1
+Operation : TRANSFERT
+Montant : 100.00 euros
+Compte source : 1
+Compte destination : 3
+Priorite : 1
+[OK] Requete correctement construite
+
+Etape 5
+PID du client : 147993
+Identifiant client : 1
+Operation : TRANSFERT
+Montant : 200.00 euros
+Compte source : 1
+Compte destination : 2
+Priorite : 1
+[OK] Requete correctement construite
+
+Etape 6
+PID du client : 147993
+Identifiant client : 1
+Operation : TRANSFERT
+Montant : 200.00 euros
+Compte source : 1
+Compte destination : 3
+Priorite : 1
+[OK] Requete correctement construite
+
+Etape 7
+PID du client : 147993
+Identifiant client : 1
+Operation : CONSULTATION
+Montant : 0.00 euros
+Compte source : 1
+Compte destination : -1
+Priorite : 3
+[OK] Requete correctement construite
+
+Etape 8
+PID du client : 147993
+Identifiant client : 1
+Operation : RETRAIT
+Montant : 5000.00 euros
+Compte source : 1
+Compte destination : -1
+Priorite : 2
+[OK] Requete correctement construite
+
+Etape 9
+PID du client : 147993
+Identifiant client : 1
+Operation : TRANSFERT
+Montant : 5000.00 euros
+Compte source : 1
+Compte destination : 2
+Priorite : 1
+[OK] Requete correctement construite
+
+Etape 10
+PID du client : 147993
+Identifiant client : 1
+Operation : TRANSFERT
+Montant : 5000.00 euros
+Compte source : 1
+Compte destination : 3
+Priorite : 1
+[OK] Requete correctement construite
+
+
+=== TEST 8 : ENVOI D'UNE REQUETE ===
+Objectif : verifier la transmission d'une requete dans une file de messages.
+
+Operation envoyee : TRANSFERT
+Operation recue : TRANSFERT
+Montant envoye : 100.00 euros
+Montant recu : 100.00 euros
+[OK] Requete correctement transmise
+
+
+=== TEST 9 : RECEPTION D'UNE REPONSE ===
+Objectif : verifier la reception de la bonne reponse.
+
+PID du client : 147993
+Type attendu : 147996
+Type obtenu : 147996
+Statut attendu : 0
+Statut obtenu : 0
+Solde attendu : 900.00 euros
+Solde obtenu : 900.00 euros
+[OK] Reponse correctement recue
+
+
+=== TEST 10 : COMMUNICATION CLIENT BANQUE ===
+Objectif : verifier la communication entre le processus client et le processus banque.
+
+CLIENT : PID = 147995
+Le client : 1 | PID : 147995
+operation faite : DEPOT
+Le montant : 100.00 euros
+Le statut : 0
+Le solde : 1100.00 euros
+
+BANQUE : PID = 147993
+BANQUE : Requete correctement recue
+Operation : DEPOT
+Montant : 100.00 euros
+[OK] Communication client banque reussie
+
+
+=== TEST 11 : RESPECT DES PRIORITES ===
+Objectif : verifier l'ordre de reception des requetes selon leur priorite.
+
+--- Ordre d'envoi ---
+1. CONSULTATION | Priorite : 3
+2. DEPOT | Priorite : 2
+3. TRANSFERT | Priorite : 1
+4. RETRAIT | Priorite : 2
+
+--- Ordre de reception ---
+Etape 1
+Attendu : TRANSFERT
+Obtenu : TRANSFERT
+Priorite : 1
+
+Etape 2
+Attendu : DEPOT
+Obtenu : DEPOT
+Priorite : 2
+
+Etape 3
+Attendu : RETRAIT
+Obtenu : RETRAIT
+Priorite : 2
+
+Etape 4
+Attendu : CONSULTATION
+Obtenu : CONSULTATION
+Priorite : 3
+
+[OK] Priorites respectees
+
+
+=== TEST 12 : PLUSIEURS CLIENTS SIMULTANES ===
+Objectif : verifier que chaque client recoit sa propre reponse.
+
+Client 1 | PID 147996 | Solde 1000.00 euros
+Client 2 | PID 147997 | Solde 800.00 euros
+[OK] Chaque client a recu sa propre reponse
+
+
+=== TEST 13 : SCENARIOS FIXES ===
+Objectif : verifier les scenarios predefinis des deux clients.
+
+--- Scenario Alice ---
+Etape 1 : DEPOT | 100.00 euros | AUCUN
+Etape 2 : RETRAIT | 50.00 euros | AUCUN
+Etape 3 : TRANSFERT | 100.00 euros | INTERNE
+Etape 4 : TRANSFERT | 200.00 euros | EXTERNE
+Etape 5 : CONSULTATION | 0.00 euros | AUCUN
+Etape 6 : RETRAIT | 5000.00 euros | AUCUN
+Etape 7 : TRANSFERT | 5000.00 euros | INTERNE
+Etape 8 : TRANSFERT | 5000.00 euros | EXTERNE
+
+--- Scenario Lucas ---
+Etape 1 : DEPOT | 100.00 euros | AUCUN
+Etape 2 : TRANSFERT | 100.00 euros | EXTERNE
+Etape 3 : RETRAIT | 50.00 euros | AUCUN
+Etape 4 : CONSULTATION | 0.00 euros | AUCUN
+Etape 5 : TRANSFERT | 5000.00 euros | EXTERNE
+
+[OK] Scenarios fixes corrects
+
+
+=== TEST 14 : MODE ALEATOIRE ===
+Objectif : verifier les operations possibles pour chaque client sur 1000 tirages.
+
+--- Client 1 ---
+DEPOT | 100.00 euros | AUCUN : 104 fois
+RETRAIT | 50.00 euros | AUCUN : 118 fois
+TRANSFERT | 100.00 euros | INTERNE : 93 fois
+TRANSFERT | 100.00 euros | EXTERNE : 116 fois
+TRANSFERT | 200.00 euros | INTERNE : 88 fois
+TRANSFERT | 200.00 euros | EXTERNE : 89 fois
+CONSULTATION | 0.00 euros | AUCUN : 95 fois
+RETRAIT | 5000.00 euros | AUCUN : 98 fois
+TRANSFERT | 5000.00 euros | INTERNE : 92 fois
+TRANSFERT | 5000.00 euros | EXTERNE : 107 fois
+
+--- Client 2 ---
+DEPOT | 100.00 euros | AUCUN : 149 fois
+RETRAIT | 50.00 euros | AUCUN : 159 fois
+TRANSFERT | 100.00 euros | INTERNE : 0 fois
+TRANSFERT | 100.00 euros | EXTERNE : 145 fois
+TRANSFERT | 200.00 euros | INTERNE : 0 fois
+TRANSFERT | 200.00 euros | EXTERNE : 154 fois
+CONSULTATION | 0.00 euros | AUCUN : 127 fois
+RETRAIT | 5000.00 euros | AUCUN : 137 fois
+TRANSFERT | 5000.00 euros | INTERNE : 0 fois
+TRANSFERT | 5000.00 euros | EXTERNE : 129 fois
+
+[OK] Selection aleatoire correcte
+
+
+=== BILAN DES TESTS AUTOMATIQUES ===
+Nombre de tests : 38
+Tests reussis : 38
+Tests echoues : 0
