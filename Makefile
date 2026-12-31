@@ -12,7 +12,8 @@ SRC = src/main.c \
       src/comptes.c \
       src/operations.c \
       src/banque.c \
-      src/client.c
+	  src/client.c \
+      src/processus.c
 
 OBJ = $(SRC:.c=.o)
 

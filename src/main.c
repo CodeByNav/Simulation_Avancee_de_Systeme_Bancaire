@@ -7,8 +7,12 @@
 #include "../include/comptes.h"
 #include "../include/banque.h"
 #include "../include/ipc.h"
+#include "../include/processus.h"
+
+
 
 int main(int argc, char *argv[]){
+    installerSignaux();
 
     /* params par defaut*/
     ModeClient_t mode = MODE_SCENARIO;
@@ -55,5 +59,63 @@ int main(int argc, char *argv[]){
         printf("Nombre de clients : %d\n", nbClients);
         printf("Nombre d'operations par client : %d\n",nbOperations);
     }
-    return EXIT_SUCCESS;
+    /* Pour le moment, y'a  comptes du scénario fixe sont initialisés; ne pas oublier le mode aléatoire*/
+    if (mode == MODE_ALEATOIRE) {
+        return EXIT_SUCCESS;
+    }
+
+    int nbComptes = 3;
+    int proprietaires[] = {1, 1, 2};
+
+    IPC_t ipc;
+    ipc.idFile = -1;
+    ipc.idMemoire = -1;
+    ipc.idSemaphores = -1;
+
+    /*creation des ressources IPC */
+    ipc.idFile = creerFileMessages();
+    if (ipc.idFile == -1) {
+        return EXIT_FAILURE;//si jamais file pas crée
+    }
+
+    ipc.idMemoire = creerMemoirePartagee(nbComptes);
+    if (ipc.idMemoire == -1) {
+        nettoyerIPC(&ipc);
+        return EXIT_FAILURE;
+    }
+
+    ipc.idSemaphores = creerSemaphores(nbComptes);
+    if (ipc.idSemaphores == -1) {
+        nettoyerIPC(&ipc);
+        return EXIT_FAILURE;
+    }
+
+    /* aattacher la mémoire pour accéder au tableau des comptes*/
+    Compte_t *comptes = attacherMemoire(ipc.idMemoire);
+    if (comptes == NULL) {
+        nettoyerIPC(&ipc);
+        return EXIT_FAILURE;
+    }
+
+    /*init et afficher les comptes*/
+    if (initialiserComptes(comptes, nbComptes, proprietaires) == -1) {
+        detacherMemoire(comptes);//en cas d'erreurs
+        nettoyerIPC(&ipc);//en cas d'erreurs
+        return EXIT_FAILURE;
+    }
+
+    afficherComptes(comptes, nbComptes);
+
+    /* détacher la mémoire puis supprimer les ressources IPC*/
+    int resultat = EXIT_SUCCESS;
+
+    if (detacherMemoire(comptes) == -1) {
+        resultat = EXIT_FAILURE;
+    }
+
+    if (nettoyerIPC(&ipc) == -1) {
+        resultat = EXIT_FAILURE;
+    }
+
+    return resultat;
 }
