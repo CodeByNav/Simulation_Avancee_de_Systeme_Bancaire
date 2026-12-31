@@ -23,3 +23,7 @@ core.*
 
 historique.txt
 /tests/test_ipc
+/tests/test_comptes
+/tests/test_operations
+/tests/test_banque
+/tests/test_simulation
