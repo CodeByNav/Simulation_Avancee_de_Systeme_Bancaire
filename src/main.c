@@ -12,7 +12,9 @@
 
 
 int main(int argc, char *argv[]){
-    installerSignaux();
+    if (installerSignaux() == -1) {
+        return EXIT_FAILURE;
+    }
 
     /* params par defaut*/
     ModeClient_t mode = MODE_SCENARIO;
@@ -120,14 +122,43 @@ int main(int argc, char *argv[]){
     }
 
     afficherComptes(comptes, nbComptes);
+    /* preparer clients */
+    Client_t clients[MAX_CLIENTS];
 
-    /* détacher la mémoire puis supprimer les ressources IPC*/
+    if (mode == MODE_SCENARIO) {
+        clients[0] = creerClient(1, "Dupont", "Alice");
+        clients[1] = creerClient(2, "Martin", "Lucas");
+    } else {
+        for (int i = 0; i < nbClients; i++) {
+            clients[i] = creerClient(i + 1, "Client", "");
+        }
+    }
+
+    /* lancer la banque */
     int resultat = EXIT_SUCCESS;
+    pid_t pids[MAX_CLIENTS];
+    pid_t pidBanque = lancerProcessusBanque(ipc, comptes, nbComptes);
 
+    if (pidBanque == -1) {
+        resultat = EXIT_FAILURE;
+    } else {
+        /*lancer les clients et mémoriser leurs PID dans pids*/
+        int nbLances = lancerProcessusClients(clients, nbClients, ipc.idFile,comptes, nbComptes, mode,nbOperations, pids);
+        if (nbLances != nbClients) {
+            resultat = EXIT_FAILURE;
+        }
+        /*attendre les clients lancés, puis arrêter la banque */
+        if (attendreFinSimulation(pidBanque, pids, nbLances) == -1) {
+            resultat = EXIT_FAILURE;
+        }
+        if (resultat == EXIT_SUCCESS) {
+            printf("\nSoldes finaux\n");
+            afficherComptes(comptes, nbComptes);
+        }
+    }
     if (detacherMemoire(comptes) == -1) {
         resultat = EXIT_FAILURE;
     }
-
     if (nettoyerIPC(&ipc) == -1) {
         resultat = EXIT_FAILURE;
     }
