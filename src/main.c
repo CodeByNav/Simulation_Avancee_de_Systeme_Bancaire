@@ -59,13 +59,28 @@ int main(int argc, char *argv[]){
         printf("Nombre de clients : %d\n", nbClients);
         printf("Nombre d'operations par client : %d\n",nbOperations);
     }
-    /* Pour le moment, y'a  comptes du scénario fixe sont initialisés; ne pas oublier le mode aléatoire*/
-    if (mode == MODE_ALEATOIRE) {
-        return EXIT_SUCCESS;
-    }
+    /*On init comptes du scénario fixe et aléatoires*/
+    int proprietaires[MAX_COMPTES];
+    int nbComptes;
 
-    int nbComptes = 3;
-    int proprietaires[] = {1, 1, 2};
+    if (mode == MODE_SCENARIO) {
+        nbComptes = 3;
+        proprietaires[0] = 1;/*premier compte d'Alice */
+        proprietaires[1] = 1;/*deuxième compte d'Alice */
+        proprietaires[2] = 2;/*premier compte d'Lucas */
+    }
+    else {
+        nbComptes = 0;
+        for (int idClient = 1; idClient <= nbClients; idClient++) {
+            /*1er compte du client*/
+            proprietaires[nbComptes] = idClient;
+            nbComptes++;
+        
+            /*2e compte du même client*/
+            proprietaires[nbComptes] = idClient;
+            nbComptes++;
+        }
+    }
 
     IPC_t ipc;
     ipc.idFile = -1;
