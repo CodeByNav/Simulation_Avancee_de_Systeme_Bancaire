@@ -46,7 +46,7 @@ int testerDeuxClients(void){
 
         /* processus fils */
         if(fils[i] == 0){
-
+            /*évite que le test reste bloqué si aucune réponse n'arrive*/
             alarm(5);
 
             Requete_t requete;
@@ -151,7 +151,7 @@ int testerDeuxClients(void){
         ok = 0;
     }
 
-    /* envoi des réponses dans l'ordre inverse */
+    /*on envoie les réponses dans l'ordre inverse pour vérifier que chaque client récupère bien la sienne grâce à son PID*/
     for(int j = 1; ok && j >= 0; j--){
 
         int i = demandes[j].idClient - 1;
@@ -261,9 +261,8 @@ int testerScenariosFixes(void){
 }
 /* TEST 14 : sélection aléatoire des opérations */
 
-int testerModeAleatoire(const Compte_t *comptes,
-                        int nbComptes){
-
+int testerModeAleatoire(const Compte_t *comptes,int nbComptes){
+    /*on répète le tirage pour vérifier que les opérations choisies sont bien possibles*/
     int nbTirages = 1000;
 
     /* graine fixe pour reproduire les tests */

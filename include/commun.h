@@ -7,21 +7,21 @@
 #define MAX_CLIENTS 100
 #define MAX_COMPTES 200
 #define TAILLE_NOM 50
+/*Solde initial de chaque compte qu'on a choisi d'exprimé en centimes */
 #define SOLDE_INITIAL 100000
 
-/* params des IPC */
-
+/*On crée de nouvelles ressources IPC à chaque simulation. */
 #define CLE_IPC IPC_PRIVATE
-#define DROITS_IPC 0600
+#define DROITS_IPC 0600 //lecture et écriture pour le propriétaire uniquement
 
 /* nb de de threads de la banque */
 
 #define NB_WORKERS 4
 
-/*gestion des messages */
-
+/* Les types 1, 2 et 3 sont réservés aux requête;on ajoute donc 3 au PID pour identifier les réponses. */
 #define TYPE_REPONSE(pid) ((long)(pid) + PRIORITE_BASSE)
 
+/*La taille passée à msgsnd et msgrcv ne compte pas le champ mtype dans la taille du message. */
 #define TAILLE_REQUETE (sizeof(Requete_t) - sizeof(long))
 #define TAILLE_REPONSE (sizeof(Reponse_t) - sizeof(long))
 
@@ -36,7 +36,7 @@ typedef struct elt_client {
 typedef struct elt_compte {
     int idCompte;
     int idClient;
-    long long solde;
+    long long solde;//en centimes pour éviter les erreurs d'arrondi
 } Compte_t;
 
 
@@ -80,7 +80,7 @@ typedef struct elt_requete {
     int idClient;
     Operation_t operation;
     int idCompteSource;
-    int idCompteDestination;
+    int idCompteDestination; //-1 si ce n'est pas un transfert
     long long montant;
 } Requete_t;
 

@@ -2,6 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -g -Iinclude -pthread
 
 SHELL = /bin/bash
+# Pour recup le code d'erreur du programme même avec tee.
 .SHELLFLAGS = -o pipefail -c
 
 EXEC = banque
@@ -39,11 +40,11 @@ tests/%.o: tests/%.c $(wildcard include/*.h)
 $(EXEC_TEST): $(OBJ_TEST)
 	$(CC) $(CFLAGS) $(OBJ_TEST) -o $(EXEC_TEST)
 
-# executer la simulation
+# lancer la simulation et conserver une trace
 run historique: $(EXEC)
 	./$(EXEC) 2>&1 | tee historique.txt
 
-# pr executer des tests clients
+# lancer les tests clients et conserver les résultats
 test: $(EXEC_TEST)
 	./$(EXEC_TEST) 2>&1 | tee historique_tests.txt
 

@@ -41,7 +41,7 @@ const char* nomOperation(Operation_t operation);
 const char* nomPriorite(Priorite_t priorite);
 const char* nomTypeTransfert(TypeTransfert_t typeTransfert);
 
-/* chehrcher compte source du client */
+/* chercher le 1er compte source du client. On utilise const car le client ne doit pas modifier les comptes*/
 int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient);//id client qui soihiate effetcuer l'operations
 //const psk processus client doit uniquement consulter les id des comptes et de leurs proprio et ne doit pas modifier directement les soldes. seule la banque peut le faire
 

@@ -20,7 +20,7 @@ int main(int argc, char *argv[]){
     ModeClient_t mode = MODE_SCENARIO;
     int nbClients = 2;
     int nbOperations = 0;
-
+    /*sans argument,on lance le scénario fixe*/
     if(argc == 1){
         mode = MODE_SCENARIO;
     }
@@ -29,6 +29,7 @@ int main(int argc, char *argv[]){
     }
     else if(argc == 4 && strcmp(argv[1], "aleatoire") == 0){
         mode = MODE_ALEATOIRE;
+        /*on utilise strtol pour convertir et vérifier les arguments*/
         char *fin;
         long clients = strtol(argv[2], &fin, 10);
         if(*fin !='\0'||clients<1||clients>MAX_CLIENTS){
@@ -61,7 +62,7 @@ int main(int argc, char *argv[]){
         printf("Nombre de clients : %d\n", nbClients);
         printf("Nombre d'operations par client : %d\n",nbOperations);
     }
-    /*On init comptes du scénario fixe et aléatoires*/
+    /*ce tableau indique à quel client appartient chaque compte*/
     int proprietaires[MAX_COMPTES];
     int nbComptes;
 
@@ -83,18 +84,19 @@ int main(int argc, char *argv[]){
             nbComptes++;
         }
     }
-
+    /* -1 indique qu’une ressource n’a pas encore été créée. */
     IPC_t ipc;
     ipc.idFile = -1;
     ipc.idMemoire = -1;
     ipc.idSemaphores = -1;
 
-    /*creation des ressources IPC */
+    /*on crée les IPC avant les fork pour que les processus fils héritent de leurs identifiants*/
     ipc.idFile = creerFileMessages();
     if (ipc.idFile == -1) {
         return EXIT_FAILURE;//si jamais file pas crée
     }
 
+    /*si une création échoue, on libère les ressources déjà créées, idem pour les autres*/
     ipc.idMemoire = creerMemoirePartagee(nbComptes);
     if (ipc.idMemoire == -1) {
         nettoyerIPC(&ipc);
@@ -107,7 +109,7 @@ int main(int argc, char *argv[]){
         return EXIT_FAILURE;
     }
 
-    /* aattacher la mémoire pour accéder au tableau des comptes*/
+    /*on attache la mémoire partagée avant de créer les processus fils*/
     Compte_t *comptes = attacherMemoire(ipc.idMemoire);
     if (comptes == NULL) {
         nettoyerIPC(&ipc);
@@ -151,11 +153,13 @@ int main(int argc, char *argv[]){
         if (attendreFinSimulation(pidBanque, pids, nbLances) == -1) {
             resultat = EXIT_FAILURE;
         }
+        /*on affiche les soldes finaux uniquement si la simulation s'est terminée normalement*/
         if (resultat == EXIT_SUCCESS) {
             printf("\nSoldes finaux\n");
             afficherComptes(comptes, nbComptes);
         }
     }
+    /*on libère les ressources même si la simulation a été interrompue*/
     if (detacherMemoire(comptes) == -1) {
         resultat = EXIT_FAILURE;
     }

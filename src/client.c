@@ -4,19 +4,20 @@
 #include <sys/msg.h>
 #include <stdlib.h>
 
-/* les scénarios prédéfinis  */
+/* Indices des opérations à effectuer dans le scénario fixe, haque client suit son propre ordre d'opérations. */
 static const int scenarioAlice[] = {0, 1, 2, 5, 6, 7, 8, 9};
 static const int scenarioLucas[] = {0, 3, 1, 6, 9};
 
 Client_t creerClient(int idClient, const char* nom, const char* prenom){
     Client_t client;
     client.idClient = idClient;
+    /*on limite la copie à la taille prévue pour le nom et le prénom*/
     snprintf(client.nom, TAILLE_NOM, "%s", nom);
     snprintf(client.prenom, TAILLE_NOM, "%s", prenom);
     return client;
 }
 
-/* pour déterminier de la priorité d'une opération */
+/* pour déterminier de la priorité d'une opération surtout aux transferts parmi les demandes en attente*/
 Priorite_t prioriteOperation(Operation_t operation){
     switch(operation){
         case TRANSFERT:
@@ -73,6 +74,7 @@ const char* nomTypeTransfert(TypeTransfert_t typeTransfert){
 }
 /* pour déterminer l'opération et le montant du scénario */
 EtapeScenario_t choisirOperation(int numeroOperation){
+/* Catalogue des opérations utilisé dans les deux modes, static permet de ne pas recréer le tableau à chaque appel*/
     static const EtapeScenario_t scenario[] = { // en centimes  static permet d'éviter de recrer le catalogue à chq fois
         {DEPOT,        10000,  AUCUN},
         {RETRAIT,       5000,  AUCUN},
@@ -81,6 +83,7 @@ EtapeScenario_t choisirOperation(int numeroOperation){
         {TRANSFERT,    20000,  INTERNE},
         {TRANSFERT,    20000,  EXTERNE},
         {CONSULTATION,     0,  AUCUN},
+        /*On a jouté des montants volontairement élevés pour tester les refus*/
         {RETRAIT,     500000,  AUCUN},
         {TRANSFERT,   500000,  INTERNE},
         {TRANSFERT,   500000,  EXTERNE}
@@ -104,7 +107,7 @@ int choisirCompteSource(const Compte_t *comptes,int nbComptes, int idClient){
 /* chercher le compte destination */
 int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,int idCompteSource,TypeTransfert_t typeTransfert){
     for(int i = 0; i < nbComptes; i++){
-        if(comptes[i].idCompte != idCompteSource){// pas de boucle
+        if(comptes[i].idCompte != idCompteSource){//éviter un transfert vers le même compte
             if(typeTransfert == INTERNE &&comptes[i].idClient == idClient){
                 return comptes[i].idCompte;
             }
@@ -117,9 +120,7 @@ int choisirCompteDestination(const Compte_t *comptes,int nbComptes,int idClient,
 }
 
 /* pour construire une requête du scénario prédéfini */
-/* à ce stade je verif pas le solde du client psk que même si un client envoie une demande invalide
-on construit la requête et c'est la banque qui verifira si la validite de la demande; 
-on est dans un envi concurrent, le solde pourrait être modifié par une autre transaction entre sa lecture par le client et le traitement de la demande.*/
+/* On ne vérifie pas le solde ici car il peut changer entre l'envoi et le traitement de la demande. C'est la banque qui le vérifie. */
 int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *comptes,int nbComptes,int numeroOperation){
     if(numeroOperation < 0 || numeroOperation >= 10){
         return -1;
@@ -143,7 +144,7 @@ int construireRequeteScenario(Requete_t *requete,int idClient,const Compte_t *co
         return -1;
     }
 
-    /* sélection du compte destination */
+    /*seuls les transferts nécessitent un compte destination. */
     requete->idCompteDestination = -1;
     if(etape.operation == TRANSFERT){
         requete->idCompteDestination = choisirCompteDestination(comptes,nbComptes,idClient,requete->idCompteSource,etape.typeTransfert);
@@ -165,6 +166,7 @@ int envoyerRequete(int idFile, const Requete_t *requete){
 
 /* recevoir une réponse de la banque */
 int recevoirReponse(int idFile, Reponse_t *reponse){
+    /*le client attend uniquement la réponse associée à son PID*/
     ssize_t taille = msgrcv(idFile, reponse, TAILLE_REPONSE,TYPE_REPONSE(getpid()), 0);
 
     if(taille == -1){
@@ -196,7 +198,7 @@ int lancerClient(Client_t client, int idFile,const Compte_t *comptes, int nbComp
     if(choisirCompteSource(comptes, nbComptes,client.idClient) == -1){
         return -1;
     }
-
+    /* Le client attend la réponse de la banque avant de passer à l'opération suivante. */
     for(int i = 0; i < nbOperations; i++){
         Requete_t requete;
         Reponse_t reponse;
@@ -240,7 +242,7 @@ int choisirIndiceAleatoire(const Compte_t *comptes,int nbComptes, int idClient){
     if(source == -1){
         return -1;
     }
-    /* rechercher les opérations possibles */
+    /*on garde uniquement les opérations possibles pour ce client, par exemple, pas de transfert externe s'il est le seul client*/
     for(int i = 0; i < 10; i++){
         EtapeScenario_t etape = choisirOperation(i);
         if(etape.operation == TRANSFERT){
@@ -255,7 +257,7 @@ int choisirIndiceAleatoire(const Compte_t *comptes,int nbComptes, int idClient){
     if(nbPossibles == 0){
         return -1;
     }
-    /* un tirage aléatoire */
+    /*tire au hasard parmi les opérations retenues. */
     int indice = rand() % nbPossibles;
     return indicesPossibles[indice];
 }
