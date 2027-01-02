@@ -67,6 +67,19 @@ notamment le choix des comptes, la construction des requêtes, les priorités et
 la réception des réponses. Le bilan s’affiche dans le terminal et la sortie
 complète est enregistrée dans `historique_tests.txt`.
 
+## Tests de la partie banque
+
+```bash
+make tests_banque
+```
+
+Cette commande compile et lance les quatre tests de la partie banque :
+
+- `test_ipc` : plusieurs processus déposent en même temps sur un même compte protégé par un sémaphore ;
+- `test_comptes` : initialisation, recherche et affichage des comptes ;
+- `test_operations` : chaque opération et chaque cas d'erreur, puis des milliers de transferts croisés en parallèle (pas d'interblocage, total conservé) ;
+- `test_banque` : la vraie banque et ses guichetiers reçoivent 6 000 demandes de 3 clients ; le total final des soldes est vérifié au centime près.
+
 ## Nettoyage
 
 ```bash
