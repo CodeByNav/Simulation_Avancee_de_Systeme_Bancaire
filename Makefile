@@ -47,7 +47,30 @@ run historique: $(EXEC)
 test: $(EXEC_TEST)
 	./$(EXEC_TEST) 2>&1 | tee historique_tests.txt
 
-clean:
-	rm -f $(OBJ) $(OBJ_TEST) $(EXEC) $(EXEC_TEST)
+# tests de la partie banque (chaque test crée et supprime ses propres IPC)
+TESTS_BANQUE = tests/test_ipc tests/test_comptes tests/test_operations tests/test_banque
 
-.PHONY: all run clean historique test
+tests/test_ipc: tests/test_ipc.c src/ipc.c $(wildcard include/*.h)
+	$(CC) $(CFLAGS) tests/test_ipc.c src/ipc.c -o $@
+
+tests/test_comptes: tests/test_comptes.c src/comptes.c src/ipc.c $(wildcard include/*.h)
+	$(CC) $(CFLAGS) tests/test_comptes.c src/comptes.c src/ipc.c -o $@
+
+tests/test_operations: tests/test_operations.c src/operations.c src/comptes.c src/ipc.c $(wildcard include/*.h)
+	$(CC) $(CFLAGS) tests/test_operations.c src/operations.c src/comptes.c src/ipc.c -o $@
+
+# BANQUE_VERBEUX=0 : la banque n'affiche pas une ligne par demande (6 000 demandes)
+tests/test_banque: tests/test_banque.c src/banque.c src/operations.c src/comptes.c src/ipc.c $(wildcard include/*.h)
+	$(CC) $(CFLAGS) -DBANQUE_VERBEUX=0 tests/test_banque.c src/banque.c src/operations.c src/comptes.c src/ipc.c -o $@
+
+# pr executer les tests de la partie banque, l'un après l'autre
+tests_banque: $(TESTS_BANQUE)
+	./tests/test_ipc
+	./tests/test_comptes
+	./tests/test_operations
+	./tests/test_banque
+
+clean:
+	rm -f $(OBJ) $(OBJ_TEST) $(EXEC) $(EXEC_TEST) $(TESTS_BANQUE) tests/test_simulation
+
+.PHONY: all run clean historique test tests_banque
