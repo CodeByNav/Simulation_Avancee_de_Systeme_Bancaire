@@ -22,3 +22,14 @@ core
 core.*
 
 historique.txt
+/tests/test_ipc
+/tests/test_comptes
+/tests/test_operations
+/tests/test_banque
+/tests/test_simulation
+/test_client
+
+# fichiers générés par les exécutions et les tests
+historique_tests.txt
+resultat1.txt
+concurrence_6_clients.txt
