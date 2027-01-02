@@ -26,9 +26,46 @@ make
 
 ## Exécution
 
+Après avoir compilé le projet avec `make`, lancer les commandes depuis la racine du projet.
+
+### Scénario fixe
+
+```bash
+./banque fixe
+```
+
+Alice effectue 8 demandes et Lucas en effectue 5. Les soldes sont affichés au début
+et à la fin de la simulation. Le total attendu à la fin de ce scénario est de 3 100 €.
+
+Pour lancer le même scénario et enregistrer la sortie dans `historique.txt` :
+
 ```bash
 make run
 ```
+
+### Mode aléatoire
+
+```bash
+./banque aleatoire 6 10
+```
+
+Le premier nombre indique le nombre de clients et le second le nombre d’opérations
+par client. Dans cet exemple, 6 clients effectuent chacun 10 demandes, soit 60 au
+total. Chaque client possède deux comptes de 1 000 € au départ.
+
+Pendant une simulation, `Ctrl+C` permet de demander son arrêt. Le programme
+principal arrête les clients et libère les ressources IPC avant de quitter.
+
+## Tests de la partie client
+
+```bash
+make test
+```
+
+Cette commande lance les tests automatisés de la partie client. Ils vérifient
+notamment le choix des comptes, la construction des requêtes, les priorités et
+la réception des réponses. Le bilan s’affiche dans le terminal et la sortie
+complète est enregistrée dans `historique_tests.txt`.
 
 ## Nettoyage
 

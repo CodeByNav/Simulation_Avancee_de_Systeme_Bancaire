@@ -142,7 +142,7 @@ Destination obtenue : 1
 Objectif : verifier les requetes du client Alice.
 
 Etape 1
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : DEPOT
 Montant : 100.00 euros
@@ -152,7 +152,7 @@ Priorite : 2
 [OK] Requete correctement construite
 
 Etape 2
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : RETRAIT
 Montant : 50.00 euros
@@ -162,7 +162,7 @@ Priorite : 2
 [OK] Requete correctement construite
 
 Etape 3
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : TRANSFERT
 Montant : 100.00 euros
@@ -172,7 +172,7 @@ Priorite : 1
 [OK] Requete correctement construite
 
 Etape 4
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : TRANSFERT
 Montant : 100.00 euros
@@ -182,7 +182,7 @@ Priorite : 1
 [OK] Requete correctement construite
 
 Etape 5
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : TRANSFERT
 Montant : 200.00 euros
@@ -192,7 +192,7 @@ Priorite : 1
 [OK] Requete correctement construite
 
 Etape 6
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : TRANSFERT
 Montant : 200.00 euros
@@ -202,7 +202,7 @@ Priorite : 1
 [OK] Requete correctement construite
 
 Etape 7
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : CONSULTATION
 Montant : 0.00 euros
@@ -212,7 +212,7 @@ Priorite : 3
 [OK] Requete correctement construite
 
 Etape 8
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : RETRAIT
 Montant : 5000.00 euros
@@ -222,7 +222,7 @@ Priorite : 2
 [OK] Requete correctement construite
 
 Etape 9
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : TRANSFERT
 Montant : 5000.00 euros
@@ -232,7 +232,7 @@ Priorite : 1
 [OK] Requete correctement construite
 
 Etape 10
-PID du client : 150221
+PID du client : 35341
 Identifiant client : 1
 Operation : TRANSFERT
 Montant : 5000.00 euros
@@ -255,9 +255,9 @@ Montant recu : 100.00 euros
 === TEST 9 : RECEPTION D'UNE REPONSE ===
 Objectif : verifier la reception de la bonne reponse.
 
-PID du client : 150221
-Type attendu : 150224
-Type obtenu : 150224
+PID du client : 35341
+Type attendu : 35344
+Type obtenu : 35344
 Statut attendu : 0
 Statut obtenu : 0
 Solde attendu : 900.00 euros
@@ -268,14 +268,14 @@ Solde obtenu : 900.00 euros
 === TEST 10 : COMMUNICATION CLIENT BANQUE ===
 Objectif : verifier la communication entre le processus client et le processus banque.
 
-CLIENT : PID = 150223
-Le client : 1 | PID : 150223
+CLIENT : PID = 35343
+Le client : 1 | PID : 35343
 operation faite : DEPOT
 Le montant : 100.00 euros
 Le statut : 0
 Le solde : 1100.00 euros
 
-BANQUE : PID = 150221
+BANQUE : PID = 35341
 BANQUE : Requete correctement recue
 Operation : DEPOT
 Montant : 100.00 euros
@@ -318,8 +318,8 @@ Priorite : 3
 === TEST 12 : PLUSIEURS CLIENTS SIMULTANES ===
 Objectif : verifier que chaque client recoit sa propre reponse.
 
-Client 2 | PID 150225 | Solde 800.00 euros
-Client 1 | PID 150224 | Solde 1000.00 euros
+Client 1 | PID 35344 | Solde 1000.00 euros
+Client 2 | PID 35345 | Solde 800.00 euros
 [OK] Chaque client a recu sa propre reponse
 
 
